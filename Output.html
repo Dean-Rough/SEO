@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gost.uk | SEO & IA Strategy</title>
+    <!--
+      This is a self-contained HTML file.
+      It includes all necessary CSS for styling.
+      The layout uses a flexbox for a sidebar and main content area.
+    -->
+    <style>
+        :root {
+            --primary-color: #333;
+            --secondary-color: #005a9c;
+            --bg-color: #f9f9f9;
+            --content-bg: #ffffff;
+            --border-color: #e0e0e0;
+            --header-bg: #f1f1f1;
+            --code-bg: #2d2d2d;
+            --code-color: #f1f1f1;
+            --meta-bg: #fefbec;
+            --meta-border: #f9c74f;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            background-color: var(--bg-color);
+            color: var(--primary-color);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column; /* Stack vertically on small screens */
+            max-width: 1600px;
+            margin: 0 auto;
+            background: var(--content-bg);
+            min-height: 100vh;
+        }
+        
+        /* Sidebar for navigation */
+        .sidebar {
+            width: 100%; /* Full width on mobile */
+            background: var(--header-bg);
+            padding: 20px;
+            border-bottom: 1px solid var(--border-color); /* Bottom border on mobile */
+            box-sizing: border-box;
+        }
+
+        .sidebar h2 {
+            margin-top: 0;
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        .sidebar nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex; /* Horizontal scroll on mobile */
+            overflow-x: auto; /* Allow horizontal scrolling for nav */
+            white-space: nowrap; /* Keep nav items in one line */
+            -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+        }
+
+        .sidebar nav li {
+            margin-bottom: 5px;
+            margin-right: 10px; /* Spacing for horizontal items */
+        }
+
+        .sidebar nav a {
+            display: block;
+            padding: 10px 15px;
+            text-decoration: none;
+            color: #333;
+            border-radius: 5px;
+            font-weight: 500;
+            transition: background-color 0.2s ease;
+        }
+
+        .sidebar nav a:hover {
+            background-color: #ddd;
+        }
+
+        .sidebar nav ul ul {
+            /* Sub-menu styling for desktop will be handled by media query */
+            display: none; /* Hide sub-menu on mobile by default */
+        }
+
+        /* Main content area */
+        .main-content {
+            flex: 1;
+            padding: 20px;
+            max-width: 100%;
+            box-sizing: border-box;
+        }
+
+        section {
+            margin-bottom: 40px;
+            padding-top: 20px; /* For scroll-margin */
+        }
+
+        h1, h2, h3, h4 {
+            color: #111;
+            line-height: 1.3;
+        }
+
+        h1 {
+            font-size: 2.2em;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 10px;
+        }
+
+        h2 {
+            font-size: 1.8em;
+            margin-top: 40px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 8px;
+        }
+
+        h3 {
+            font-size: 1.4em;
+            margin-top: 30px;
+            color: var(--secondary-color);
+        }
+
+        .page-blueprint {
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+
+        .page-blueprint h3 {
+            background: var(--header-bg);
+            padding: 20px;
+            margin: 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .meta-info {
+            background: var(--meta-bg);
+            border-left: 5px solid var(--meta-border);
+            padding: 15px 20px;
+            margin: 20px;
+            font-size: 0.95em;
+            border-radius: 4px;
+        }
+        
+        .meta-info ul {
+            padding-left: 20px;
+            margin: 0;
+        }
+        
+        .meta-info li {
+            margin-bottom: 5px;
+        }
+
+        .meta-info li strong.meta-title { color: #005a9c; }
+        .meta-info li strong.meta-desc { color: #555; }
+        
+        /* Table styles */
+        .table-wrapper {
+            overflow-x: auto; /* Allow table to scroll horizontally on small screens */
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95em;
+            min-width: 600px; /* Ensure table has a minimum width */
+        }
+
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background-color: var(--header-bg);
+            font-weight: 600;
+            width: 20%;
+        }
+        
+        td:nth-child(2) {
+            width: 50%;
+        }
+
+        td strong {
+            font-size: 1.1em;
+            color: #000;
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        td p {
+            margin: 5px 0 10px;
+        }
+
+        td code {
+            background: #eee;
+            padding: 3px 6px;
+            border-radius: 4px;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 0.9em;
+            word-break: break-all;
+        }
+        
+        td ul {
+            padding-left: 20px;
+            margin-top: 10px;
+        }
+        
+        td li {
+            margin-bottom: 5px;
+        }
+        
+        /* Code block styles */
+        .pre-wrapper {
+            position: relative;
+        }
+
+        pre {
+            background-color: var(--code-bg);
+            color: var(--code-color);
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: "SF Mono", "Consolas", "Menlo", monospace;
+            font-size: 0.9em;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: #555;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.85em;
+            transition: background-color 0.2s ease;
+            -webkit-tap-highlight-color: transparent; /* Remove tap highlight on mobile */
+        }
+
+        .copy-btn:hover {
+            background-color: #777;
+        }
+        
+        .copy-btn:active {
+            background-color: #333;
+        }
+        
+        /* Desktop and Tablet styles */
+        @media (min-width: 768px) {
+            .container {
+                flex-direction: row; /* Side-by-side layout on larger screens */
+                margin: 20px auto;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+                border-radius: 8px;
+                overflow: hidden;
+            }
+
+            .sidebar {
+                width: 280px;
+                border-right: 1px solid var(--border-color);
+                border-bottom: none; /* Remove bottom border */
+                height: 100vh;
+                position: sticky;
+                top: 0;
+                overflow-y: auto;
+                flex-shrink: 0; /* Prevent sidebar from shrinking */
+            }
+            
+            .sidebar nav ul {
+                flex-direction: column; /* Vertical nav on desktop */
+                overflow-x: hidden;
+                white-space: normal;
+            }
+            
+            .sidebar nav li {
+                margin-right: 0;
+            }
+
+            .sidebar nav ul ul {
+                display: block; /* Show sub-menu on desktop */
+                margin-left: 20px;
+                margin-top: 5px;
+            }
+
+            .sidebar nav ul ul a {
+                padding-left: 10px;
+                font-weight: 400;
+                font-size: 0.9em;
+                color: #555;
+            }
+            
+            .main-content {
+                padding: 20px 40px;
+                max-width: calc(1600px - 320px);
+            }
+            
+            h1 {
+                font-size: 2.5em;
+            }
+            
+            h2 {
+                font-size: 2em;
+            }
+            
+            h3 {
+                font-size: 1.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <h2>Gost.uk Strategy</h2>
+            <nav>
+                <ul>
+                    <li><a href="#architecture">1. Site Architecture</a></li>
+                    <li>
+                        <a href="#blueprint">2. Page Blueprints</a>
+                        <ul>
+                            <li><a href="#page-home">Homepage</a></li>
+                            <li>
+                                <a href="#page-menus">Menus (Hub)</a>
+                                <ul>
+                                    <li><a href="#page-menu-sunday-roast">Sunday Roast</a></li>
+                                    <li><a href="#page-menu-pre-theatre">Pre-Theatre</a></li>
+                                </ul>
+                            </li>
+                            <li><a href="#page-private-dining">Private Dining</a></li>
+                            <li><a href="#page-events">Events Venue</a></li>
+                            <li><a href="#page-steak">Our Steak</a></li>
+                            <li><a href="#page-contact">Contact & Booking</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#linking">3. Internal Linking</a></li>
+                    <li><a href="#conclusion">4. Conclusion</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- 
+              Introduction Section Removed as requested.
+            -->
+
+            <section id="architecture">
+                <h2>1. Proposed Site Architecture & URL Structure</h2>
+                <p>The new architecture is designed to create a "hub-and-spoke" model to capture specific, high-intent traffic. We establish authority with pillar pages (like /our-steak/) and capture product-specific queries with dedicated landing pages (like /menus/sunday-roast/). This resolves previous content conflicts and targets high-value keywords directly. </p>
+                
+                <div class="pre-wrapper">
+                    <button class="copy-btn" onclick="copyToClipboard(this, 'site-structure')">Copy</button>
+                    <pre id="site-structure"><code class="language-plaintext">/
+├── /menus/                     <-- [HUB PAGE] Links to all menus
+│   ├── /menus/a-la-carte/
+│   ├── /menus/set-lunch/
+│   ├── /menus/drinks-cocktails/
+│   ├── /menus/sunday-roast/    <-- [NEW] Captures "best sunday roast glasgow" (1.6k)
+│   └── /menus/pre-theatre/     <-- [NEW] Captures "pre theatre glasgow" (1.3k)
+|
+├── /our-steak/                 <-- [PILLAR] Contains all steak info (Cuts, Provenance) as on-page sections
+|
+├── /private-dining/              <-- [OPTIMISED] Focuses *only* on dining, small parties
+├── /events-venue/                <-- [NEW] Captures "wedding party" (3.6k), "function room" (720)
+├── /cocktail-bar/                <-- [NEW] Captures "best cocktails in glasgow" (1k)
+|
+├── /festive/                     <-- [SEASONAL]
+├── /gift-vouchers/
+├── /gallery/
+├── /contact/
+└── /blog/</code></pre>
+                </div>
+            </section>
+
+            <section id="blueprint">
+                <h2>2. Per-Page Wireframe & SEO Blueprint</h2>
+                <p>Here are the detailed plans for the most critical pages.</p>
+
+                <!-- PAGE 1: HOMEPAGE -->
+                <article id="page-home" class="page-blueprint">
+                    <h3>Page 1: Homepage</h3>
+                    <div class="meta-info">
+                        <ul>
+                            <li><strong>URL:</strong> <code>/</code></li>
+                            <li><strong class="meta-title">Meta Title:</strong> Steak Restaurant & Cocktail Bar Glasgow City Centre | Gost (58)</li>
+                            <li><strong class="meta-desc">Meta Desc:</strong> Gost is the best steak restaurant and cocktail bar in Glasgow city centre for fine dining, pre theatre, Sunday roast and private dining near Central Station. (149)</li>
+                            <li><strong>Primary Keyword:</strong> "Best steak restaurant Glasgow" (2.4k searches)</li>
+                            <li><strong>Secondary Keywords:</strong> "Steakhouse Glasgow" (590), "Gost Glasgow" (580), "restaurants Glasgow city centre" (1.3k), "hidden gem restaurants Glasgow" (1k)</li>
+                            <li><strong>Conversion:</strong> "Book a Table" (Primary), "View Menus" (Secondary).</li>
+                            <li><strong>Schema:</strong> Restaurant, LocalBusiness (with full NAP, opening hours), Menu.</li>
+                        </ul>
+                    </div>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Section</th>
+                                    <th>Component / Content Plan</th>
+                                    <th>Image Guidance & Alt Text</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Nav</strong></td>
+                                    <td>Simple Menu (Menus, Our Steak, Private Dining, Events, Vouchers, Contact) + "Book a Table" CTA Button</td>
+                                    <td>(N/A)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Hero</strong></td>
+                                    <td>
+                                        <strong>H1: Experience the Best Steak Restaurant in Glasgow</strong>
+                                        <p>P: Welcome to Gost, a hidden gem restaurant in Glasgow city centre. Discover an experience built on a passion for sustainable Scottish beef, rare-breed cuts, and expertly crafted cocktails.</p>
+                                        <p>CTA: "Book Your Table"</p>
+                                    </td>
+                                    <td>
+                                        <p>Image: <a href="https://placehold.co/1200x600/333/fff?text=Perfectly+Cooked+Steak" target="_blank">[View Placeholder]</a></p>
+                                        <p><strong>Alt:</strong> "A perfectly cooked steak at Gost, the best steak restaurant in Glasgow city centre."</p>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Intro</strong></td>
+                                    <td>
+                                        <strong>H2: A Modern Glasgow Steakhouse in the City Centre</strong>
+                                        <p>P: More than just a steakhouse, Gost is a hidden gem restaurant in Glasgow city centre, dedicated to a luxury fine dining experience. We are perfectly situated near Glasgow Central Station and the Theatre Royal for pre-theatre dining or a post-shopping escape.</p>
+                                        <p>P: Our passion is showcasing the finest steaks in Glasgow, featuring exceptional grass-fed former dairy cattle and purebred Angus beef from sustainable Scottish farms.</p>
+                                        <p>Internal Link: Link "finest steaks in Glasgow" to <code>/our-steak/</code>.</p>
+                                    </td>
+                                    <td>
+                                        <p>Image: <a href="https://placehold.co/800x600/555/fff?text=Luxury+Interior" target="_blank">[View Placeholder]</a></p>
+                                        <p><strong>Alt:</strong> "The luxury interior of Gost, a modern steakhouse in Glasgow."</p>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Key Offers (3-Col Grid)</strong></td>
+                                    <td>
+                                        <ol>
+                                            <li><strong>Our Steak:</strong> H3: "Our Steak Philosophy". P: "Discover our commitment to rare breeds, Scottish provenance, and the art of cooking over fire." Link: <code>/our-steak/</code>.</li>
+                                            <li><strong>Private Dining:</strong> H3: "Exclusive Private Dining". P: "Host an unforgettable event, from intimate dinners to corporate gatherings, in our exclusive rooms." Link: <code>/private-dining/</code>.</li>
+                                            <li><strong>Cocktail Bar:</strong> H3: "The Cocktail Bar". P: "Unwind in our sophisticated bar with classic cocktails and signature creations from our expert mixologists." Link: <code>/cocktail-bar/</code>.</li>
+                                        </ol>
+                                    </td>
+                                    <td>
+                                        <ol>
+                                            <li>Image: <a href="https://placehold.co/600x400/777/fff?text=Tomahawk+Steak" target="_blank">[View Placeholder]</a><br><strong>Alt:</strong> "A raw tomahawk steak at Gost, showcasing our quality Scottish beef."</li>
+                                            <li>Image: <a href="https://placehold.co/600x400/888/fff?text=Private+Dining+Room" target="_blank">[View Placeholder]</a><br><strong>Alt:</strong> "Gost's elegant private dining room in Glasgow."</li>
+                                            <li>Image: <a href="https://placehold.co/600x400/999/fff?text=Craft+Cocktail" target="_blank">[View Placeholder]</a><br><strong>Alt:</strong> "A signature craft cocktail on the bar at Gost Glasgow."</li>
+                                        </ol>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Menu Features</strong></td>
+                                    <td>
+                                        <strong>H2: Menus for Every Occasion</strong>
+                                        <p>P: From our signature A La Carte to what many call the best Sunday Roast in Glasgow, our menus are a celebration of flavour. We also offer an elegant Pre-Theatre menu, perfect for an evening in the city.</p>
+                                        <p>Internal Links: "A La Carte" -> <code>/menus/a-la-carte/</code>, "best Sunday Roast in Glasgow" -> <code>/menus/sunday-roast/</code>, "Pre-Theatre menu" -> <code>/menus/pre-theatre/</code>.</p>
+                                        <p>CTA: "View All Menus" -> <code>/menus/</code></p>
+                                    </td>
+                                    <td>(N/A)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Social Proof</strong></td>
+                                    <td>
+                                        <strong>H2: "What Our Guests Say"</strong>
+                                        <p>Component: Carousel/Grid of 3-4 short testimonials from Google/TripAdvisor. (e.g., "Truly the best steak I've ever had in Glasgow.")</p>
+                                    </td>
+                                    <td>(N/A)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Location</strong></td>
+                                    <td>
+                                        <strong>H2: A Hidden Gem Near Central Station</strong>
+                                        <p>P: Find us on Bothwell Street, perfectly located for pre-theatre dining near the King's Theatre and Theatre Royal, or as a sophisticated retreat after shopping on Buchanan Street.</p>
+                                        <p>Component: Embedded Google Map.</p>
+                                    </td>
+                                    <td>(N/A)
+                                </tr>
+                                <tr>
+                                    <td><strong>Final CTA</strong></td>
+                                    <td>
+                                        <strong>H2: Book Your Gost Experience</strong>
+                                        <p>Component: Embedded booking widget (e.g., ResDiary) for seamless conversion.</p>
+                                    </td>
+                                    <td>(N/A)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+
+                <!-- PAGE 2: MENUS (HUB PAGE) -->
+                <article id="page-menus" class="page-blueprint">
+                    <h3>Page 2: Menus (Hub Page)</h3>
+                    <div class="meta-info">
+                        <ul>
+                            <li><strong>URL:</strong> <code>/menus/</code></li>
+                            <li><strong class="meta-title">Meta Title:</strong> Restaurant Menus Glasgow | A La Carte, Lunch, Pre Theatre (60)</li>
+                            <li><strong class="meta-desc">Meta Desc:</strong> Gost steak restaurant and cocktail bar menus. View our Glasgow city centre A La Carte, set lunch, pre theatre, Sunday roast and drinks menus. (145)</li>
+                            <li><strong>Primary Keyword:</strong> "Restaurant menus Glasgow"</li>
+                            <li><strong>Search Intent:</strong> Navigational/Broad. User wants to see all available menus.</li>
+                            <li><strong>Conversion:</strong> "Book a Table", Click to specific menu.</li>
+                            <li><strong>Schema:</strong> <code>Restaurant</code>, <code>Menu</code>.</li>
+                        </ul>
+                    </div>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Section</th>
+                                    <th>Component / Content Plan</th>
+                                    <th>Image Guidance & Alt Text</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Hero</strong></td>
+                                    <td>
+                                        <strong>H1: Gost Restaurant Menus</strong>
+                                        <p>P: "Discover menus crafted from Scotland's finest produce. From luxury steaks to the best Sunday roast in Glasgow, there's a Gost experience for every occasion."</p>
+                                        <p>CTA: "Book Your Table"</p>
+                                    </td>
+                                    <td>
+                                        <p>Image: <a href="https://placehold.co/1200x500/444/fff?text=Plated+Dish+Compilation" target="_blank">[View Placeholder]</a></p>
+                                        <p><strong>Alt:</strong> "A selection of dishes from the Gost restaurant menus in Glasgow."</p>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Explore Our Menus (Grid)</strong></td>
+                                    <td>
+                                        <strong>H2: Explore Our Menus</strong>
+                                        <p>Component: A 2 or 3-column grid of links to the specific menu pages.</p>
+                                        <ul>
+                                            <li><strong>H3: Sunday Roast:</strong> P: "Discover the best Sunday Roast in Glasgow, complete with all the trimmings." Link: <code>/menus/sunday-roast/</code></li>
+                                            <li><strong>H3: Pre-Theatre Menu:</strong> P: "The perfect start to your evening. Join us for a pre-theatre dinner in the city centre." Link: <code>/menus/pre-theatre/</code></li>
+                                            <li><strong>H3: A La Carte Menu:</strong> P: "Our signature dishes, featuring the finest Scottish steak and seafood." Link: <code>/menus/a-la-carte/</code></li>
+                                            <li><strong>H3: Set Lunch Menu:</strong> P: "Experience exceptional value with our curated set lunch." Link: <code>/menus/set-lunch/</code></li>
+                                            <li><strong>H3: Drinks & Cocktails:</strong> P: "Explore signature cocktails, fine wines, and premium spirits." Link: <code>/menus/drinks-cocktails/</code></li>
+                                        </ul>
+                                    </td>
+                                    <td>
+                                        <p>Images: Use appropriate placeholder images for each menu type (e.g., a cocktail, a roast dinner).</p>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Final CTA</strong></td>
+                                    <td>
+                                        <strong>H2: Book Your Table at Gost</strong>
+                                        <p>Component: Embedded booking widget (e.g., ResDiary) for seamless conversion.</p>
+                                    </td>
+                                    <td>(N/A)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+
+                <!-- PAGE 3: SUNDAY ROAST (NEW PAGE) -->
+                <article id="page-menu-sunday-roast" class="page-blueprint">
+                    <h3>Page 3: Sunday Roast (New Page)</h3>
+                    <div class="meta-info">
+                        <ul>
+                            <li><strong>URL:</strong> <code>/menus/sunday-roast/</code></li>
+                            <li><strong class="meta-title">Meta Title:</strong> Best Sunday Roast Glasgow | Gost</li>
+                            <li><strong class="meta-desc">Meta Desc:</strong> Experience the best Sunday Roast in Glasgow city centre. Book your table for our signature roast beef, complete with all the trimmings.</li>
+                            <li><strong>Primary Keyword:</strong> "best sunday roast glasgow" (1.6k)</li>
+                            <li><strong>Secondary Keywords:</strong> "roast dinner glasgow" (720), "best sunday roast glasgow city centre" (110)</li>
+                            <li><strong>Conversion:</strong> "Book a Table".</li>
+                            <li><strong>Schema:</strong> <code>Restaurant</code>, <code>Menu</code>.</li>
+                        </ul>
+                    </div>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Section</th>
+                                    <th>Component / Content Plan</th>
+                                    <th>Image Guidance & Alt Text</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Hero</strong></td>
+                                    <td>
+                                        <strong>H1: The Best Sunday Roast in Glasgow</strong>
+                                        <p>P: "Join us this Sunday for an unforgettable roast dinner. We serve the best Sunday Roast in Glasgow, featuring dry-aged Scottish beef with all the trimmings."</p>
+                                        <p>CTA: "Book Your Sunday Roast"</p>
+                                    </td>
+                                    <td>
+                                        <p>Image: <a href="https://placehold.co/1200x600/b08050/fff?text=Best+Sunday+Roast" target="_blank">[View Placeholder]</a></p>
+                                        <p><strong>Alt:</strong> "A plate of the best Sunday Roast in Glasgow at Gost."</p>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Menu Details</strong></td>
+                                    <td>
+                                        <strong>H2: Our Signature Sunday Roast Menu</strong>
+                                        <p>P: "Our Sunday Roast is a celebration of Scottish produce. Enjoy perfectly roasted, grass-fed beef, crisp roast potatoes, seasonal vegetables, rich gravy, and fluffy Yorkshire puddings."</p>
+                                        <p><em>[Full menu details, pricing, and serving times go here.]</em></p>
+                                        <p>P: "Bookings are essential for our popular roast dinner. Reserve your table to avoid disappointment."</p>
+                                        <p>CTA: "Book Now"</p>
+                                    </td>
+                                    <td>
+                                        <p>Image: <a href="https://placehold.co/800x500/b08050/fff?text=Roast+Dinner+with+Trimmings" target="_blank">[View Placeholder]</a></p>
+                                        <p><strong>Alt:</strong> "A close-up of the roast beef and trimmings at Gost."</p>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Final CTA</strong></td>
+                                    <td>
+                                        <strong>H2: Book Your Sunday Roast</strong>
+                                        <p>Component: Embedded booking widget (e.g., ResDiary) for seamless conversion.</p>
+                                    </td>
+                                    <td>(N/A)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+
+                <!-- PAGE 4: PRE-THEATRE (NEW PAGE) -->
+                <article id="page-menu-pre-theatre" class="page-blueprint">
+                    <h3>Page 4: Pre-Theatre (New Page)</h3>
+                    <div class="meta-info">
+                        <ul>
+                            <li><strong>URL:</strong> <code>/menus/pre-theatre/</code></li>
+                            <li><strong class="meta-title">Meta Title:</strong> Pre Theatre Menu Glasgow | Gost Restaurant</li>
+                            <li><strong class="meta-desc">Meta Desc:</strong> Join us for our pre-theatre menu in Glasgow city centre, perfectly located near the King's Theatre and Theatre Royal. Book your table today.</li>
+                            <li><strong>Primary Keyword:</strong> "pre theatre glasgow" (1.3k)</li>
+                            <li><strong>Secondary Keywords:</strong> "restaurant near theatre royal glasgow" (1.6k), "restaurants near kings theatre" (480)</li>
+                            <li><strong>Conversion:</strong> "Book a Table".</li>
+                            <li><strong>Schema:</strong> <code>Restaurant</code>, <code>Menu</code>.</li>
+                        </ul>
+                    </div>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Section</th>
+                                    <th>Component / Content Plan</th>
+                                    <th>Image Guidance & Alt Text</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Hero</strong></td>
+                                    <td>
+                                        <strong>H1: Pre-Theatre Menu Glasgow</strong>
+                                        <p>P: "Begin your evening in the city with our exquisite Pre-Theatre menu. The perfect start to a night at the theatre, served in sophisticated style."</p>
+                                        <p>CTA: "Book Pre-Theatre Dining"</p>
+                                    </td>
+                                    <td>
+                                        <p>Image: <a href="https://placehold.co/1200x600/607d8b/fff?text=Pre-Theatre+Dining" target="_blank">[View Placeholder]</a></p>
+                                        <p><strong>Alt:</strong> "A couple enjoying the pre-theatre menu at Gost, Glasgow."</p>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Location & Menu</strong></td>
+                                    <td>
+                                        <strong>H2: The Perfect Start to Your Evening</strong>
+                                        <p>P: "Perfectly located, Gost is the ideal restaurant near the King's Theatre and Theatre Royal. Our pre-theatre menu is crafted for a delicious and timely experience, ensuring you get to your show without a rush."</p>
+                                        <p><em>[Full menu details, pricing, and serving times go here.]</em></p>
+                                        <p>CTA: "View The Menu" (Accordion or PDF)</p>
+                                    </td>
+                                    <td>(N/A)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Final CTA</strong></td>
+                                    <td>
+                                        <strong>H2: Book Your Pre-Theatre Table</strong>
+                                        <p>Component: Embedded booking widget (e.g., ResDiary) for seamless conversion.</p>
+                                    </td>
+                                    <td>(N/A)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+
+                <!-- PAGE 5: PRIVATE DINING -->
+                <article id="page-private-dining" class="page-blueprint">
+                    <h3>Page 5: Private Dining (Optimised)</h3>
+                    <div class="meta-info">
+                        <ul>
+                            <li><strong>URL:</strong> <code>/private-dining/</code></li>
+                            <!-- Using the combined meta from the CSV as requested, even though the page is now split -->
+                            <li><strong class="meta-title">Meta Title:</strong> Private Dining, Wedding Party & Function Room Venue Glasgow (59)</li>
+                            <li><strong class="meta-desc">Meta Desc:</strong> Private dining room and party function room hire in Glasgow city centre for unique wedding reception venue, engagement party venue and birthday venue (149)</li>
+                            <li><strong>Primary Keyword:</strong> "Private dining Glasgow" (1.9k)</li>
+                            <li><strong>Secondary Keywords:</strong> "Private dining room Glasgow" (390), "birthday party venues Glasgow" (210)</li>
+                            <li><strong>Search Intent:</strong> Commercial. User is actively looking to book a room for a dining event.</li>
+                            <li><strong>Conversion:</strong> "Enquire Now" (Lead Gen Form).</li>
+                            <li><strong>Schema:</strong> Restaurant, EventReservation.</li>
+                        </ul>
+                    </div>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Section</th>
+                                    <th>Component / Content Plan</th>
+                                    <th>Image Guidance & Alt Text</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Hero</strong></td>
+                                    <td>
+                                        <strong>H1: Exclusive Private Dining in Glasgow</strong>
+                                        <p>P: Host an unforgettable experience in the heart of Glasgow. Our exclusive private dining rooms are the perfect, intimate setting for your special occasion, from birthday parties to corporate dinners.</p>
+                                        <p>CTA: "Enquire About Your Event"</p>
+                                    </td>
+                                    <td>
+                                        <p>Image: <a href="https://placehold.co/1200x600/444/fff?text=Stunning+Private+Dining" target="_blank">[View Placeholder]</a></p>
+                                        <p><strong>Alt:</strong> "Gost's stunning private dining room in Glasgow, set for a birthday party."</p>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Intro</strong></td>
+                                    <td>
+                                        <strong>H2: An Intimate Venue for Any Occasion</strong>
+                                        <p>Gost is the premier private dining venue in Glasgow, offering an exclusive city centre setting for your celebration. Our sophisticated spaces are a perfect backdrop for birthday parties, anniversary dinners, graduation celebrations, or discreet corporate lunches. Let our team create a bespoke experience for you.</p>
+                                    </td>
+                                    <td>(N/A)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Our Spaces</strong></td>
+                                    <td>
+                                        <strong>H2: Our Exclusive Private Rooms</strong>
+                                        <p>Discover our two distinct spaces, each offering a unique atmosphere for your private event.</p>
+                                        <p>Component (2-Col):</p>
+                                        <ol>
+                                            <li><strong>H3: The Den:</strong> P: "An intimate and luxurious retreat, perfect for seated dinners or corporate lunches for 8-12 guests."</li>
+                                            <li><strong>H3: The Gallery:</strong> P: "A sophisticated and versatile space, ideal for larger celebrations or birthday parties of 20-40 guests."</li>
+                                        </ol>
+                                    </td>
+                                    <td>
+                                        <ol>
+                                            <li>Image: <a href="https://placehold.co/600x400/555/fff?text=The+Den" target="_blank">[View Placeholder]</a><br><strong>Alt:</strong> "The Den, an intimate private dining room at Gost Glasgow."</li>
+                                            <li>Image: <a href="https://placehold.co/600x400/666/fff?text=The+Gallery" target="_blank">[View Placeholder]</a><br><strong>Alt:</strong> "The Gallery, a large private dining space at Gost Glasgow."</li>
+                                        </ol>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Menus</strong></td>
+                                    <td>
+                                        <strong>H2: Bespoke Menus for Your Private Event</strong>
+                                        <p>P: Our culinary team has designed exquisite set menus exclusively for our private dining guests, showcasing the best of our A La Carte. We are also pleased to accommodate any dietary requirements.</p>
+                                        <p>CTA: "View Private Dining Menus" (Links to PDF or accordion).</p>
+                                    </td>
+                                    <td>(N/A)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>De-confliction Link</strong></td>
+                                    <td>
+                                        <strong>H2: Looking for a Larger Venue?</strong>
+                                        <p>For large parties, wedding receptions, or engagement parties, please see our dedicated Events Venue page.</p>
+                                        <p>Internal Link: Events Venue -> <code>/events-venue/</code>. (This is crucial for SEO).</p>
+                                    </td>
+                                    <td>(N/A)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Lead Form</strong></td>
+                                    <td>
+                                        <strong>H2: Enquire About Your Private Event</strong>
+                                        <p>Component: Embedded lead form (Name, Email, Phone, Event Type, Guest Count, Date, Message).</p>
+                                    </td>
+                                    <td>(N/A)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+
+                <!-- PAGE 6: EVENTS VENUE -->
+                <article id="page-events" class="page-blueprint">
+                    <h3>Page 6: Events Venue (New Page)</h3>
+                    <div class="meta-info">
+                        <ul>
+                            <li><strong>URL:</strong> <code>/events-venue/</code></li>
+                            <!-- Created meta as this is a new page not in the CSV -->
+                            <li><strong class="meta-title">Meta Title:</strong> Event & Wedding Venue Glasgow | Gost</li>
+                            <li><strong class="meta-desc">Meta Desc:</strong> A unique event and wedding venue in Glasgow city centre. Host your wedding reception, engagement party, or large corporate function in our stylish space.</li>
+                            <li><strong>Primary Keyword:</strong> "Wedding party venues Glasgow" (3.6k)</li>
+                            <li><strong>Secondary Keywords:</strong> "Function room hire Glasgow" (320), "engagement party venues Glasgow" (170)</li>
+                            <li><strong>Search Intent:</strong> Commercial. Higher stakes, focused on parties and weddings.</li>
+                            <li><strong>Conversion:</strong> "Enquire About Your Wedding/Event" (Lead Gen Form).</li>
+                            <li><strong>Schema:</strong> EventVenue, WeddingVenue, LocalBusiness.</li>
+                        </ul>
+                    </div>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Section</th>
+                                    <th>Component / Content Plan</th>
+                                    <th>Image Guidance & Alt Text</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Hero</strong></td>
+                                    <td>
+                                        <strong>H1: A Unique Wedding & Event Venue in Glasgow City Centre</strong>
+                                        <p>P: Host an event that reflects your style. Gost offers a unique, sophisticated setting for unforgettable wedding receptions, engagement parties, and large functions in the heart of Glasgow city centre.</p>
+                                        <p>CTA: "Enquire Now"</p>
+                                    </td>
+                                    <td>
+                                        <p>Image: <a href="https://placehold.co/1200x600/555/fff?text=Wedding+Reception+Venue" target="_blank">[View Placeholder]</a></p>
+                                        <p><strong>Alt:</strong> "Gost's restaurant as a unique wedding reception venue in Glasgow."</p>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Intro</strong></td>
+                                    <td>
+                                        <strong>H2: A Stylish, City Centre Function Venue</strong>
+                                        <p>P: Move beyond traditional function rooms. Gost offers a blend of luxury, intimacy, and exceptional food, making it one of Glasgow's most unique wedding venues for modern couples seeking a truly stylish reception.</p>
+                                    </td>
+                                    <td>(N/A)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Our Spaces</strong></td>
+                                    <td>
+                                        <strong>H2: Our Versatile Event Spaces</strong>
+                                        <p>P: We offer exclusive hire of our main restaurant or our larger private spaces for your wedding reception, engagement party, or large corporate event.</p>
+                                        <p>Component (2-Col):</p>
+                                        <ol>
+                                            <li><strong>H3: The Gallery:</strong> P: "A sophisticated and versatile space, ideal for engagement parties, functions, or standing receptions for up to 40 guests."</li>
+                                            <li><strong>H3: Exclusive Venue Hire:</strong> P: "For the ultimate celebration, host your wedding reception or large corporate event with exclusive hire of our entire restaurant, accommodating up to 100 guests."</li>
+                                        </ol>
+                                    </td>
+                                    <td>
+                                        <ol>
+                                            <li>Image: <a href="https://placehold.co/600x400/666/fff?text=Engagement+Party" target="_blank">[View Placeholder]</a><br><strong>Alt:</strong> "An engagement party at The Gallery, Gost Glasgow."</li>
+                                            <li>Image: <a href="https://placehold.co/600x400/777/fff?text=Exclusive+Venue+Hire" target="_blank">[View Placeholder]</a><br><strong>Alt:</strong> "Exclusive hire of Gost for a wedding party in Glasgow."</li>
+                                        </ol>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Gallery</strong></td>
+                                    <td>
+                                        <strong>H2: Your Unforgettable Glasgow Wedding Reception</strong>
+                                        <p>Component: Image gallery showcasing different event setups (wedding, party).</p>
+                                    </td>
+                                    <td>
+                                        <p>Image: <a href="https://placehold.co/800x500/888/fff?text=Wedding+Party" target="_blank">[View Placeholder]</a></p>
+                                        <p><strong>Alt:</strong> "A couple celebrating their wedding party at Gost Glasgow."</p>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>De-confliction Link</strong></td>
+                                    <td>
+                                        <strong>H2: Planning a Seated Dinner?</strong>
+                                        <p>P: For smaller gatherings or corporate dinners, please see our Private Dining options.</p>
+                                        <p>Internal Link: Private Dining -> <code>/private-dining/</code>.</p>
+                                    </td>
+                                    <td>(N/A)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Lead Form</strong></td>
+                                    <td>
+                                        <strong>H2: Start Planning Your Special Day</strong>
+                                        <p>Component: Lead form with "Event Type" dropdown (Wedding Reception, Engagement Party, Large Function, Other).</p>
+                                    </td>
+                                    <td>(N/A)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+
+                <!-- PAGE 7: OUR STEAK -->
+                <article id="page-steak" class="page-blueprint">
+                    <h3>Page 7: Our Steak (New Pillar Page)</h3>
+                    <div class="meta-info">
+                        <ul>
+                            <li><strong>URL:</strong> <code>/our-steak/</code></li>
+                            <!-- Created meta as this is a new page not in the CSV -->
+                            <li><strong class="meta-title">Meta Title:</strong> Glasgow's Best Steak Restaurant | Our Steak Story | Gost</li>
+                            <li><strong class="meta-desc">Meta Desc:</strong> Discover the story behind Glasgow's best steak. Learn about our sustainable Scottish farms, rare breeds, and the art of cooking over fire.</li>
+                            <li><strong>Primary Keyword:</strong> "Best steak Glasgow" (2.4k)</li>
+                            <li><strong>Secondary Keywords:</strong> "Scottish beef restaurant Glasgow", "grass-fed steak"</li>
+                            <li><strong>Search Intent:</strong> Informational/Investigational. User wants to know why our steak is the best.</li>
+                            <li><strong>Conversion:</strong> "View Our Steak Menu", "Book a Table".</li>
+                            <li><strong>Schema:</strong> WebPage, Article.</li>
+                        </ul>
+                    </div>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Section</th>
+                                    <th>Component / Content Plan</th>
+                                    <th>Image Guidance & Alt Text</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Hero</strong></td>
+                                    <td>
+                                        <strong>H1: The Story Behind Glasgow's Best Steak</strong>
+                                        <p>P: "At Gost, steak is more than a meal; it is our art. This is the story of our pursuit of perfection, from sustainable Scottish farms and rare-breed cattle to the craft of cooking over fire. Discover what makes ours the best steak in Glasgow."</p>
+                                    </td>
+                                    <td>
+                                        <p>Image: <a href="https://placehold.co/1200x600/333/fff?text=Sliced+Steak" target="_blank">[View Placeholder]</a></p>
+                                        <p><strong>Alt:</strong> "A perfectly cooked medium-rare steak being sliced at Gost, Glasgow."</p>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Our Provenance</strong></td>
+                                    <td>
+                                        <strong id="provenance">H2: Our Provenance: From Scottish Pastures to Your Plate</strong>
+                                        <p>P: We are a Scottish beef restaurant dedicated to exceptional sourcing. We partner with sustainable Scottish farms that raise heritage breeds, including grass-fed former dairy cattle. This unique provenance provides an incredible depth of flavour and tenderness that defines the Gost experience.</p>
+                                    </td>
+                                    <td>
+                                        <p>Image: <a href="https://placehold.co/800x500/68a063/fff?text=Scottish+Cattle" target="_blank">[View Placeholder]</a></p>
+                                        <p><strong>Alt:</strong> "Scottish cattle on a sustainable farm, representing Gost's beef provenance."</p>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Our Cuts & Craft</strong></td>
+                                    <td>
+                                        <strong id="cuts">H2: Our Cuts & Craft: The Art of Fire</strong>
+                                        <p>P: Our craft begins with our master in-house butchers, who expertly prepare every cut, from the grand Chateaubriand to the classic Sirloin. Each steak is dry-aged to perfection, concentrating its flavour, before being cooked over fire to create the perfect seal and tender centre.</p>
+                                        <p><em>[Details on different cuts like Tomahawk, Chateaubriand, etc., can be added here.]</em></p>
+                                    </td>
+                                    <td>
+                                        <p>Image: <a href="https://placehold.co/800x500/776/fff?text=Chef+Preparing+Steak" target="_blank">[View Placeholder]</a></p>
+                                        <p><strong>Alt:</strong> "A chef preparing steak cuts at Gost steak restaurant."</p>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Final CTA</strong></td>
+                                    <td>
+                                        <strong>H2: Taste the Gost Difference</strong>
+                                        <p>P: "Reading the story is one thing. Experiencing it is another. Book your table to taste the best steak in Glasgow for yourself."</p>
+                                        <p>CTA 1: "Book Your Table"</p>
+                                        <p>CTA 2: "View The A La Carte Menu"</p>
+                                    </td>
+                                    <td>(N/A)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+
+                <!-- PAGE 8: CONTACT & BOOKING (NEW) -->
+                <article id="page-contact" class="page-blueprint">
+                    <h3>Page 8: Contact & Booking (New Page)</h3>
+                    <div class="meta-info">
+                        <ul>
+                            <li><strong>URL:</strong> <code>/contact/</code> (or <code>/contact-us/</code>)</li>
+                             <!-- Created meta as this is a new page not in the CSV -->
+                            <li><strong class="meta-title">Meta Title:</strong> Contact Gost & Book Your Table | Glasgow City Centre</li>
+                            <li><strong class="meta-desc">Meta Desc:</strong> Contact Gost to book your table or make an enquiry. Find our Glasgow city centre restaurant details, opening hours, and booking widget here.</li>
+                            <li><strong>Primary Keyword:</strong> "Gost reservations", "book table Gost", "contact Gost Glasgow"</li>
+                            <li><strong>Search Intent:</strong> Navigational/Commercial. User wants to contact the restaurant or book.</li>
+                            <li><strong>Conversion:</strong> "Book a Table" (via embedded widget), "Contact" (secondary).</li>
+                            <li><strong>Schema:</strong> <code>LocalBusiness</code>, <code>Restaurant</code> (with full NAP, opening hours, <code>RestaurantReservation</code> action).</li>
+                        </ul>
+                    </div>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Section</th>
+                                    <th>Component / Content Plan</th>
+                                    <th>Image Guidance & Alt Text</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Hero</strong></td>
+                                    <td>
+                                        <strong>H1: Contact Us & Book Your Table at Gost</strong>
+                                        <p>P: "Book your table directly or get in touch with the Gost team. We look forward to welcoming you."</p>
+                                    </td>
+                                    <td>
+                                        <p>Image: <a href="https://placehold.co/1200x500/222/fff?text=Gost+Entrance+or+Interior" target="_blank">[View Placeholder]</a></p>
+                                        <p><strong>Alt:</strong> "Contact Gost, the best steak restaurant in Glasgow."</p>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Booking Widget</strong></td>
+                                    <td>
+                                        <strong>H2: Book Your Table</strong>
+                                        <p>P: "For parties up to 8 guests, please use our booking widget below. For larger parties, please see our event options."</p>
+                                        <p>Component: The booking widget (e.g., ResDiary) embedded directly on the page.</p>
+                                    </td>
+                                    <td>(N/A)</td>
+                                </tr>
+                                 <tr>
+                                    <td><strong>Contact Details</strong></td>
+                                    <td>
+                                        <strong>H2: Contact Gost Glasgow</strong>
+                                        <p>Component: Full NAP (Name, Address, Phone), Opening Hours, and an embedded Google Map.</p>
+                                    </td>
+                                    <td>(N/A)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Large Party Links</strong></td>
+                                    <td>
+                                        <strong>H2: Planning a Larger Event?</strong>
+                                        <p>P: "For larger parties, corporate events, or weddings, please visit our dedicated events pages to send an enquiry."</p>
+                                        <p>Internal Link 1: <code>/private-dining/</code></p>
+                                        <p>Internal Link 2: <code>/events-venue/</code></p>
+                                    </td>
+                                    <td>(N/A)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+            </section>
+
+            <section id="linking">
+                <h2>3. Internal Linking Strategy</h2>
+                
+                <h3>New High-Intent Pages Required:</h3>
+                <p>The following pages must be built out with detailed, high-quality content to target high-intent keywords:</p>
+                <ul>
+                    <li><strong><code>/menus/sunday-roast/</code>:</strong> Must detail the full Sunday Roast offering, with images, price, and CTA. Target "Best Sunday Roast in Glasgow" (1.6k).</li>
+                    <li><strong><code>/menus/pre-theatre/</code>:</strong> Must list the menu, serving times, price, and highlight proximity to King's Theatre, Theatre Royal, etc. Target "Pre-Theatre Menu Glasgow" (1.3k).</li>
+                    <li><strong><code>/cocktail-bar/</code>:</strong> This page should list signature cocktails, bar opening times, and promote it as a standalone destination. Target "Best Cocktail Bar in Glasgow City Centre" (1k).</li>
+                </ul>
+
+                <h3>Internal Linking Strategy:</h3>
+                <ul>
+                    <li><strong>Steak Cluster:</strong> The <code>/our-steak/</code> pillar page contains all content on one page. The Homepage and <code>/menus/a-la-carte/</code> will link to the <code>/our-steak/</code> pillar page using anchor text like "our signature steak".</li>
+                    <li><strong>Events Cluster:</strong> As detailed above, /private-dining/ and /events-venue/ will link to each other with specific anchor text to guide users and Google. This is critical to resolve the current cannibalization.</li>
+                    <li><strong>Menu Links:</strong> The main <code>/menus/</code> page will be a hub page linking to all individual menu pages. The Homepage will link to the most important new menu pages (<code>/menus/sunday-roast/</code>, <code>/menus/pre-theatre/</code>) as well as the main hub.</li>
+                    <li><strong>Footer Links:</strong> The footer must contain sitewide links to all key pages: Home, Menus, Our Steak, Private Dining, Events Venue, Cocktail Bar, Vouchers, Contact.</li>
+                </ul>
+            </section>
+            
+            <section id="conclusion">
+                <h2>4. Conclusion</h2>
+                <p>By implementing this structure, you create a technically sound, user-focused website that directly targets the most valuable keywords, answers user intent precisely, and establishes Gost as the primary authority for high-quality steak and events in Glasgow.</p>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- JavaScript for Copy Button -->
+    <script>
+        function copyToClipboard(button, elementId) {
+            const pre = document.getElementById(elementId);
+            const text = pre.innerText || pre.textContent;
+
+            // Create a temporary textarea element to hold the text
+            const textArea = document.createElement('textarea');
+            textArea.value = text;
+            
+            // Make it invisible and append it to the body
+            textArea.style.position = 'fixed';
+            textArea.style.top = '0';
+            textArea.style.left = '0';
+            textArea.style.width = '2em';
+            textArea.style.height = '2em';
+            textArea.style.padding = '0';
+            textArea.style.border = 'none';
+            textArea.style.outline = 'none';
+            textArea.style.boxShadow = 'none';
+            textArea.style.background = 'transparent';
+            document.body.appendChild(textArea);
+            
+            textArea.focus();
+            textArea.select();
+
+            try {
+                // Use the deprecated execCommand for broader compatibility in iFrames
+                const successful = document.execCommand('copy');
+                if (successful) {
+                    button.innerText = 'Copied!';
+                } else {
+                    button.innerText = 'Failed';
+                    console.error('Fallback: Oops, unable to copy');
+                }
+            } catch (err)
+                {
+                button.innerText = 'Error';
+                console.error('Fallback: Oops, unable to copy', err);
+            }
+
+            // Clean up the temporary element
+            document.body.removeChild(textArea);
+            
+            // Reset button text
+            setTimeout(() => {
+                button.innerText = 'Copy';
+            }, 2000);
+        }
+    </script>
+
+</body>
+</html>
